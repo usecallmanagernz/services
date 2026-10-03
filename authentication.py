@@ -12,22 +12,22 @@ from flask import Blueprint, Response, request
 import config
 
 
-blueprint = Blueprint('authentication', __name__)
+blueprint = Blueprint("authentication", __name__)
 
 
-@blueprint.route('/authentication')
+@blueprint.route("/authentication")
 def cgi_authentication():
-    username = request.args.get('UserID', '')
-    password = request.args.get('Password', '')
+    username = request.args.get("UserID", "")
+    password = request.args.get("Password", "")
 
     if username != config.cgi_username or password != config.cgi_password:
-        return Response('UNAUTHORIZED', headers = {'Content-Type': 'text/plain'}), 200
+        return Response("UNAUTHORIZED", headers = {"Content-Type": "text/plain"}), 200
 
-    return Response('AUTHORIZED', headers = {'Content-Type': 'text/plain'}), 200
+    return Response("AUTHORIZED", headers = {"Content-Type": "text/plain"}), 200
 
 
 @blueprint.errorhandler(Exception)
 def error_handler(error):
     traceback.print_exc(file = sys.stderr)
 
-    return Response('ERROR', headers = {'Content-Type': 'text/plain'}), 500
+    return Response("ERROR", headers = {"Content-Type": "text/plain"}), 500

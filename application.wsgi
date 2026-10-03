@@ -16,7 +16,7 @@ import problem_report
 
 
 application = Flask(__name__)
-application.config.from_envvar('FLASK_CONFIG', silent = True)
+application.config.from_envvar("FLASK_CONFIG", silent = True)
 
 application.register_blueprint(authentication.blueprint)
 application.register_blueprint(information.blueprint)
@@ -29,15 +29,15 @@ application.register_blueprint(quality_report.blueprint)
 application.register_blueprint(problem_report.blueprint)
 
 
-@application.route('/')
+@application.route("/")
 def index():
-    return Response('', mimetype = 'text/plain'), 200
+    return Response("", mimetype = "text/plain"), 200
 
 
 @application.errorhandler(Exception)
 def error_handler(error):
-    return Response(str(error), mimetype = 'text/plain'), 500
+    return Response(str(error), mimetype = "text/plain"), 500
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     application.run()

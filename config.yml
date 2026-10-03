@@ -13,10 +13,10 @@
 #cgi-username: "cisco"
 #cgi-password: "cisco"
 
-# Space separated list of SIP peer extensions to display the state of in the
-# services menu. Asterisk 22.5+ required.
+# List of SIP peer extensions to display the state of in the services menu.
+# Asterisk 22.5+ required.
 #
-#busy-extensions: ""
+#busy-extensions:
 
 # Database variable that is set when toggling night mode in the services menu.
 #

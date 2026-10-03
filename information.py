@@ -7,48 +7,46 @@
 import sys
 import re
 import traceback
-from html import escape
 
-from lxml import etree
-from lxml.builder import E as tag
 from flask import Blueprint, Response, request
 
+from lxml import etree as ElementParser
+from lxml.builder import E as ElementBuilder
 
-blueprint = Blueprint('information', __name__)
+
+blueprint = Blueprint("information", __name__)
 
 
-@blueprint.route('/information')
+@blueprint.route("/information")
 def help_information():
-    id = request.args.get('id', '')
+    id = request.args.get("id", "")
 
-    if not re.search(r'(?x) ^ [0-9]+ $', id):
-        return Response('Invalid id', headers = {'Content-Type': 'text/plain'}), 500
+    if not re.search(r"(?x) ^ [0-9]+ $", id):
+        return Response("Invalid id", headers = {"Content-Type": "text/plain"}), 500
 
-    document = etree.parse('./phone_help.xml')
-    element = document.find('HelpItem[ID="' + escape(id) + '"]')
+    document = ElementParser.parse("./phone_help.xml")
 
-    if element is not None:
-        title = element.find('Title').text
-        text = element.find('Text').text
+    if (element := document.find(f"HelpItem[ID={id}]")) is not None:
+        title = element.find("Title").text
+        text = element.find("Text").text
     else:
-        title = 'Information'
-        text = 'Sorry, no help on that topic.'
+        title = "Information"
+        text = "Sorry, no help on that topic."
 
-    document = tag('CiscoIPPhoneText',
-        tag('Title', title),
-        tag('Text', text),
-        tag('Prompt', 'Your current options'),
-        tag('SoftKey',
-            tag('Name', 'Exit'),
-            tag('URL', 'Key:Info'),
-            tag('Position', '3')
-        ))
+    document = ElementBuilder("CiscoIPPhoneText",
+        ElementBuilder("Title", title),
+        ElementBuilder("Text", text),
+        ElementBuilder("Prompt", "Your current options"),
+        ElementBuilder("SoftKey",
+            ElementBuilder("Name", "Exit"),
+            ElementBuilder("URL", "Key:Info"),
+            ElementBuilder("Position", "3")))
 
-    xml = etree.tostring(document, xml_declaration = True, encoding = 'UTF-8', pretty_print = True).decode()
+    xml = ElementParser.tostring(document, xml_declaration = True, encoding = "UTF-8", pretty_print = True).decode()
 
     return Response(xml, headers = {
-        'Content-Type': 'text/xml',
-        'Expires': 'Thu, 01 Jan 1970 00:00:00 GMT'
+        "Content-Type": "text/xml",
+        "Expires": "Thu, 01 Jan 1970 00:00:00 GMT"
     }), 200
 
 
@@ -56,4 +54,4 @@ def help_information():
 def error_handler(error):
     traceback.print_exc(file = sys.stderr)
 
-    return Response(str(error), headers = {'Content-Type': 'text/plain'}), 500
+    return Response(str(error), headers = {"Content-Type": "text/plain"}), 500
